@@ -1,0 +1,28 @@
+{
+  "name": "mastra-hono",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.19.9",
+    "@mastra/core": "^1.2.0",
+    "@mastra/hono": "^1.1.1",
+    "@mastra/libsql": "^1.2.0",
+    "@mastra/loggers": "^1.0.1",
+    "@mastra/memory": "^1.1.0",
+    "@mastra/observability": "^1.2.0",
+    "@neondatabase/serverless": "^1.0.2",
+    "dotenv": "^17.2.4",
+    "hono": "^4.11.8",
+    "mastra": "^1.2.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.17",
+    "tsx": "^4.7.1",
+    "typescript": "^5.8.3"
+  }
+}

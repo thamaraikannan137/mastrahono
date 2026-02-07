@@ -1,0 +1,4 @@
+installing the hono
+test with the localhost:3000
+then installing teh mastra  
+selecting the recuired configuration
