@@ -1,0 +1,34 @@
+{
+    "configuration": {
+        "client_id": {
+            "label": "Client ID",
+            "type": "str",
+            "value": "1234"
+        },
+        "client_secret": {
+            "label": "Client Secret",
+            "type": "str",
+            "value": "abcd"
+        },
+        "domain": {
+            "label": "Domain",
+            "type": "str",
+            "value": "fake.sandbox"
+        },
+        "use_text_extraction_service": {
+            "default_value": null,
+            "depends_on": [],
+            "display": "toggle",
+            "label": "Use text extraction service",
+            "options": [],
+            "order": 7,
+            "required": true,
+            "sensitive": false,
+            "tooltip": "Requires a separate deployment of the Elastic Text Extraction Service. Requires that pipeline settings disable text extraction.",
+            "type": "bool",
+            "ui_restrictions": [],
+            "validations": [],
+            "value": false
+        }
+    }
+}

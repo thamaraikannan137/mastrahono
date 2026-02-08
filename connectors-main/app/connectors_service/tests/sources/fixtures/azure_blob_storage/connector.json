@@ -1,0 +1,74 @@
+{
+    "configuration": {
+        "account_name": {
+            "label": "Azure Blob Storage account name",
+            "order": 1,
+            "type": "str",
+            "value": "devstoreaccount1"
+        },
+        "account_key": {
+            "label": "Azure Blob Storage account key",
+            "order": 2,
+            "type": "str",
+            "value": "Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw=="
+        },
+        "blob_endpoint": {
+            "label": "Azure Blob Storage blob endpoint",
+            "order": 3,
+            "type": "str",
+            "value": "http://127.0.0.1:10000/devstoreaccount1"
+        },
+        "containers": {
+            "display": "textarea",
+            "label": "Azure Blob Storage containers",
+            "order": 4,
+            "type": "list",
+            "value": "*"
+        },
+        "retry_count": {
+            "default_value": 3,
+            "display": "numeric",
+            "label": "Retries per request",
+            "order": 5,
+            "required": false,
+            "type": "int",
+            "ui_restrictions": [
+                "advanced"
+            ],
+            "value": null
+        },
+        "concurrent_downloads": {
+            "default_value": 100,
+            "display": "numeric",
+            "label": "Maximum concurrent downloads",
+            "order": 6,
+            "required": false,
+            "type": "int",
+            "ui_restrictions": [
+                "advanced"
+            ],
+            "validations": [
+                {
+                    "type": "less_than",
+                    "constraint": 101
+                }
+            ],
+            "value": null
+        },
+        "use_text_extraction_service": {
+            "default_value": null,
+            "depends_on": [],
+            "display": "toggle",
+            "label": "Use text extraction service",
+            "options": [],
+            "order": 7,
+            "required": true,
+            "sensitive": false,
+            "tooltip": "Requires a separate deployment of the Elastic Text Extraction Service. Requires that pipeline settings disable text extraction.",
+            "type": "bool",
+            "ui_restrictions": [],
+            "validations": [],
+            "value": false
+        }
+    }
+}

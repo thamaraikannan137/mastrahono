@@ -1,0 +1,86 @@
+{
+    "configuration": {
+        "host": {
+            "label": "Host",
+            "order": 1,
+            "type": "str",
+            "value": "127.0.0.1"
+        },
+        "port": {
+            "display": "numeric",
+            "label": "Port",
+            "order": 2,
+            "type": "int",
+            "value": 3306
+        },
+        "user": {
+            "label": "Username",
+            "order": 3,
+            "type": "str",
+            "value": "root"
+        },
+        "password": {
+            "label": "Password",
+            "order": 4,
+            "sensitive": true,
+            "type": "str",
+            "value": "changeme"
+        },
+        "database": {
+            "label": "Database",
+            "order": 5,
+            "type": "str",
+            "value": "customerinfo"
+        },
+        "tables": {
+            "display": "textarea",
+            "label": "Comma-separated list of tables",
+            "order": 6,
+            "type": "list",
+            "value": "*"
+        },
+        "ssl_enabled": {
+            "display": "toggle",
+            "label": "Enable SSL",
+            "order": 7,
+            "type": "bool",
+            "value": false
+        },
+        "ssl_ca": {
+            "depends_on": [
+                {
+                    "field": "ssl_enabled",
+                    "value": true
+                }
+            ],
+            "label": "SSL certificate",
+            "order": 8,
+            "type": "str",
+            "value": ""
+        },
+        "fetch_size": {
+            "default_value": 50,
+            "display": "numeric",
+            "label": "Rows fetched per request",
+            "order": 9,
+            "required": false,
+            "type": "int",
+            "ui_restrictions": [
+                "advanced"
+            ],
+            "value": 50
+        },
+        "retry_count": {
+            "default_value": 3,
+            "display": "numeric",
+            "label": "Retries per request",
+            "order": 10,
+            "required": false,
+            "type": "int",
+            "ui_restrictions": [
+                "advanced"
+            ],
+            "value": 3
+        }
+    }
+}

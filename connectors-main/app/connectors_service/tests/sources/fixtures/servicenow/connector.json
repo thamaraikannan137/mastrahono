@@ -1,0 +1,128 @@
+{
+    "configuration": {
+        "password": {
+            "depends_on": [],
+            "display": "text",
+            "tooltip": null,
+            "default_value": null,
+            "label": "Password",
+            "sensitive": true,
+            "type": "str",
+            "required": true,
+            "options": [],
+            "validations": [],
+            "value": "pwd@123",
+            "order": 3,
+            "ui_restrictions": []
+        },
+        "concurrent_downloads": {
+            "depends_on": [],
+            "display": "numeric",
+            "tooltip": null,
+            "default_value": 10,
+            "label": "Maximum concurrent downloads",
+            "sensitive": false,
+            "type": "int",
+            "required": false,
+            "options": [],
+            "validations": [],
+            "value": 10,
+            "order": 6,
+            "ui_restrictions": [
+                "advanced"
+            ]
+        },
+        "retry_count": {
+            "depends_on": [],
+            "display": "numeric",
+            "tooltip": null,
+            "default_value": 3,
+            "label": "Retries per request",
+            "sensitive": false,
+            "type": "int",
+            "required": false,
+            "options": [],
+            "validations": [],
+            "value": 3,
+            "order": 5,
+            "ui_restrictions": [
+                "advanced"
+            ]
+        },
+        "services": {
+            "depends_on": [],
+            "display": "textarea",
+            "tooltip": "List of services is ignored when Advanced Sync Rules are used.",
+            "default_value": null,
+            "label": "Comma-separated list of services",
+            "sensitive": false,
+            "type": "list",
+            "required": true,
+            "options": [],
+            "validations": [],
+            "value": "*",
+            "order": 4,
+            "ui_restrictions": []
+        },
+        "url": {
+            "depends_on": [],
+            "display": "text",
+            "tooltip": null,
+            "default_value": null,
+            "label": "Service URL",
+            "sensitive": false,
+            "type": "str",
+            "required": true,
+            "options": [],
+            "validations": [],
+            "value": "http://127.0.0.1:9318",
+            "order": 1,
+            "ui_restrictions": []
+        },
+        "username": {
+            "depends_on": [],
+            "display": "text",
+            "tooltip": null,
+            "default_value": null,
+            "label": "Username",
+            "sensitive": false,
+            "type": "str",
+            "required": true,
+            "options": [],
+            "validations": [],
+            "value": "some_test_user",
+            "order": 2,
+            "ui_restrictions": []
+        },
+        "use_text_extraction_service": {
+            "default_value": null,
+            "depends_on": [],
+            "display": "toggle",
+            "label": "Use text extraction service",
+            "options": [],
+            "order": 7,
+            "required": true,
+            "sensitive": false,
+            "tooltip": "Requires a separate deployment of the Elastic Text Extraction Service. Requires that pipeline settings disable text extraction.",
+            "type": "bool",
+            "ui_restrictions": [],
+            "validations": [],
+            "value": false
+        },
+        "use_document_level_security": {
+            "default_value": null,
+            "depends_on": [],
+            "display": "toggle",
+            "label": "Enable document level security",
+            "options": [],
+            "order": 8,
+            "required": true,
+            "sensitive": false,
+            "tooltip": "Document level security ensures identities and permissions set in ServiceNow are maintained in Elasticsearch. This enables you to restrict and personalize read-access users and groups have to documents in this index. Access control syncs ensure this metadata is kept up to date in your Elasticsearch documents.",
+            "type": "bool",
+            "ui_restrictions": [],
+            "validations": [],
+            "value": false
+        }
+    }
+}

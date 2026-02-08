@@ -1,14 +1,17 @@
-
 import { Mastra } from '@mastra/core/mastra';
 import { PinoLogger } from '@mastra/loggers';
 import { LibSQLStore } from '@mastra/libsql';
 import { Observability, DefaultExporter, CloudExporter, SensitiveDataFilter } from '@mastra/observability';
-import { weatherWorkflow } from './workflows/weather-workflow';
-import { weatherAgent } from './agents/weather-agent';
+import { weatherWorkflow } from './workflows/weather-workflow.js';
+import { weatherAgent } from './agents/weather-agent.js';
+import { confluenceWorkflow } from './workflows/confluence-workflow.js';
 
 
 export const mastra = new Mastra({
-  workflows: { weatherWorkflow },
+  workflows: { 
+    weatherWorkflow,
+    confluenceWorkflow,
+  },
   agents: { weatherAgent },
   storage: new LibSQLStore({
     id: "mastra-storage",

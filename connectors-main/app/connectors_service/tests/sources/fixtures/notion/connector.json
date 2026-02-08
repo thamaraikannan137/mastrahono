@@ -1,0 +1,48 @@
+{
+    "configuration": {
+        "notion_secret_key": {
+            "display": "text",
+            "label": "Notion Secret Key",
+            "order": 1,
+            "required": true,
+            "sensitive": true,
+            "type": "str",
+            "value": "secret_1234"
+        },
+        "databases": {
+            "label": "List of Databases",
+            "display": "text",
+            "order": 2,
+            "required": true,
+            "type": "list",
+            "value": "*"
+        },
+        "pages": {
+            "label": "List of Pages",
+            "display": "text",
+            "order": 3,
+            "required": true,
+            "type": "list",
+            "value": "*"
+        },
+        "index_comments": {
+            "display": "toggle",
+            "label": "Enable indexing comments",
+            "order": 4,
+            "tooltip": "Enabling this would significantly degrade the connector performance due to increased amount of network calls to the source",
+            "type": "bool",
+            "value": false
+        },
+        "concurrent_downloads": {
+            "default_value": 20,
+            "display": "numeric",
+            "label": "Maximum concurrent downloads",
+            "order": 6,
+            "required": false,
+            "type": "int",
+            "ui_restrictions": [
+                "advanced"
+            ]
+        }
+    }
+}

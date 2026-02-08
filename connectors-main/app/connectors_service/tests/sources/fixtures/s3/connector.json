@@ -1,0 +1,87 @@
+{
+    "configuration": {
+        "buckets": {
+            "display": "textarea",
+            "label": "AWS Buckets",
+            "order": 1,
+            "type": "list",
+            "value": "ent-search-ingest-dev"
+        },
+        "aws_access_key_id": {
+            "label": "AWS Access Key Id",
+            "order": 2,
+            "type": "str",
+            "value": "A1B2C3D4"
+        },
+        "aws_secret_access_key": {
+            "label": "AWS Secret Key",
+            "order": 3,
+            "type": "str",
+            "value": "A1B2C3D4",
+            "sensitive": true
+        },
+        "read_timeout": {
+            "default_value": 90,
+            "display": "numeric",
+            "label": "Read timeout",
+            "order": 4,
+            "required": false,
+            "type": "int",
+            "ui_restrictions": [
+                "advanced"
+            ],
+            "value": 90
+        },
+        "connect_timeout": {
+            "default_value": 90,
+            "display": "numeric",
+            "label": "Connection timeout",
+            "order": 5,
+            "required": false,
+            "type": "int",
+            "ui_restrictions": [
+                "advanced"
+            ],
+            "value": 90
+        },
+        "max_attempts": {
+            "default_value": 5,
+            "display": "numeric",
+            "label": "Maximum retry attempts",
+            "order": 6,
+            "required": false,
+            "type": "int",
+            "ui_restrictions": [
+                "advanced"
+            ],
+            "value": 5
+        },
+        "page_size": {
+            "default_value": 100,
+            "display": "numeric",
+            "label": "Maximum size of page",
+            "order": 7,
+            "required": false,
+            "type": "int",
+            "ui_restrictions": [
+                "advanced"
+            ],
+            "value": 100
+        },
+        "use_text_extraction_service": {
+            "default_value": null,
+            "depends_on": [],
+            "display": "toggle",
+            "label": "Use text extraction service",
+            "options": [],
+            "order": 13,
+            "required": true,
+            "sensitive": false,
+            "tooltip": "Requires a separate deployment of the Elastic Text Extraction Service. Requires that pipeline settings disable text extraction.",
+            "type": "bool",
+            "ui_restrictions": [],
+            "validations": [],
+            "value": false
+        }
+    }
+}

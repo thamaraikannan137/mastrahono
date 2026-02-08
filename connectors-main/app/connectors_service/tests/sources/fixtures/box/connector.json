@@ -1,0 +1,76 @@
+{
+    "configuration": {
+        "is_enterprise": {
+            "display": "dropdown",
+            "label": "Box data source",
+            "options": [
+                {
+                    "label": "Box Free",
+                    "value": "box_free"
+                },
+                {
+                    "label": "Box Enterprise",
+                    "value": "box_enterprise"
+                }
+            ],
+            "order": 1,
+            "type": "str",
+            "value": "box_free"
+        },
+        "client_id": {
+            "label": "Client ID",
+            "order": 2,
+            "type": "str",
+            "value": "0000000000000000000000000000"
+        },
+        "client_secret": {
+            "label": "Client Secret",
+            "order": 3,
+            "sensitive": true,
+            "type": "str",
+            "value": "0000000000000000000000000"
+        },
+        "refresh_token": {
+            "depends_on": [
+                {
+                    "field": "is_enterprise",
+                    "value": "box_free"
+                }
+            ],
+            "label": "Refresh Token",
+            "order": 4,
+            "sensitive": true,
+            "type": "str",
+            "value": "xxxxxxxxxxxxxxxxxxxx"
+        },
+        "enterprise_id": {
+            "depends_on": [
+                {
+                    "field": "is_enterprise",
+                    "value": "box_enterprise"
+                }
+            ],
+            "label": "Enterprise ID",
+            "order": 5,
+            "type": "int",
+            "value": 999999
+        },
+        "concurrent_downloads": {
+            "default_value": 15,
+            "display": "numeric",
+            "label": "Maximum concurrent downloads",
+            "order": 6,
+            "required": false,
+            "type": "int",
+            "ui_restrictions": [
+                "advanced"
+            ],
+            "validations": [
+                {
+                    "type": "less_than",
+                    "constraint": 16
+                }
+            ]
+        }
+    }
+}

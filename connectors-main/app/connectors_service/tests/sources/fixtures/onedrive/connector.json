@@ -1,0 +1,108 @@
+{
+    "configuration": {
+        "tenant_id": {
+            "depends_on": [],
+            "display": "text",
+            "tooltip": null,
+            "default_value": null,
+            "label": "Tenant Id",
+            "sensitive": false,
+            "type": "str",
+            "required": true,
+            "options": [],
+            "validations": [],
+            "value": "00000000-0000-0000-0000-000000000000",
+            "order": 3,
+            "ui_restrictions": []
+        },
+        "client_secret": {
+            "depends_on": [],
+            "display": "text",
+            "tooltip": null,
+            "default_value": null,
+            "label": "Client Secret Value",
+            "sensitive": true,
+            "type": "str",
+            "required": true,
+            "options": [],
+            "validations": [],
+            "value": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
+            "order": 2,
+            "ui_restrictions": []
+        },
+        "client_id": {
+            "depends_on": [],
+            "display": "text",
+            "tooltip": null,
+            "default_value": null,
+            "label": "Client Id",
+            "sensitive": true,
+            "type": "str",
+            "required": true,
+            "options": [],
+            "validations": [],
+            "value": "00000000-0000-0000-0000-000000000000",
+            "order": 1,
+            "ui_restrictions": []
+        },
+        "retry_count": {
+            "default_value": 3,
+            "display": "numeric",
+            "label": "Retries per request",
+            "order": 4,
+            "required": false,
+            "type": "int",
+            "ui_restrictions": [
+                "advanced"
+            ],
+            "value": 3
+        },
+        "concurrent_downloads": {
+            "depends_on": [],
+            "display": "numeric",
+            "tooltip": null,
+            "default_value": 15,
+            "label": "Maximum concurrent downloads",
+            "sensitive": false,
+            "type": "int",
+            "required": false,
+            "options": [],
+            "validations": [],
+            "value": 15,
+            "order": 5,
+            "ui_restrictions": [
+                "advanced"
+            ]
+        },
+        "use_document_level_security": {
+            "depends_on": [],
+            "display": "toggle",
+            "tooltip": null,
+            "default_value": false,
+            "label": "Enable document level security",
+            "sensitive": false,
+            "type": "bool",
+            "required": false,
+            "options": [],
+            "validations": [],
+            "value": false,
+            "order": 6,
+            "ui_restrictions": []
+        },
+        "use_text_extraction_service": {
+            "default_value": null,
+            "depends_on": [],
+            "display": "toggle",
+            "label": "Use text extraction service",
+            "options": [],
+            "order": 7,
+            "required": true,
+            "sensitive": false,
+            "tooltip": "Requires a separate deployment of the Elastic Text Extraction Service. Requires that pipeline settings disable text extraction.",
+            "type": "bool",
+            "ui_restrictions": [],
+            "validations": [],
+            "value": false
+        }
+    }
+}

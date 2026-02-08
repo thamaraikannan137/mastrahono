@@ -1,0 +1,54 @@
+version: '3.9'
+
+services:
+  elasticsearch:
+    image: ${ELASTICSEARCH_DRA_DOCKER_IMAGE}
+    container_name: elasticsearch
+    environment:
+      - cluster.name=docker-cluster
+      - bootstrap.memory_lock=true
+      - ES_JAVA_OPTS=-Xms2g -Xmx2g
+      - ELASTIC_PASSWORD=changeme
+      - xpack.security.enabled=true
+      - xpack.security.authc.api_key.enabled=true
+      - discovery.type=single-node
+      - action.destructive_requires_name=false
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    volumes:
+      - esdata:/usr/share/elasticsearch/data
+    ports:
+      - 9200:9200
+    networks:
+      - esnet
+
+  mongo:
+    container_name: mongo
+    image: mongo:latest
+    volumes:
+      - mongo:/data/db
+    networks:
+      - mongo-network
+    ports:
+      - 27021:27017
+    restart: always
+    environment:
+      # provide your credentials here
+      - MONGO_INITDB_ROOT_USERNAME=admin
+      - MONGO_INITDB_ROOT_PASSWORD=justtesting
+
+
+
+
+networks:
+  mongo-network:
+    driver: bridge
+  esnet:
+
+volumes:
+  esdata:
+    driver: local
+  mongo:
+    driver: local
